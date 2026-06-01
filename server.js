@@ -1,7 +1,10 @@
 require("dotenv").config();
 const express = require("express");
 const connect = require("./config/db");
+
 const authRoutes = require("./routes/authRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
+const expenseRoutes = require("./routes/expenseRoutes");
 
 // Create an instance of express
 const app = express();
@@ -10,6 +13,8 @@ const app = express();
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/expense", expenseRoutes);
 
 connect
   .connectDB()
